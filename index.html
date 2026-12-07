@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173954">
+  <meta name="description" content="Build chord accompaniments for your melodies.">
+  <title>Chord Builder by Buildiful®</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./js/buildiful-analytics.js"
+    data-measurement-id="G-TG14RBXLTF"
+    data-tool-name="Chord Builder"
+    data-privacy-url="./privacy.html"
+    data-events="import_melody,create_melody,load_demo,chord_added,chord_removed,playback_started,export_project,export_midi"></script>
+  <script defer src="./js/music.js"></script>
+  <script defer src="./js/chord-builder.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-inner">
+        <a class="brand" href="https://buildiful.com/" aria-label="Buildiful® website">
+          <img src="./assets/buildiful-logo-white.png" alt="Buildiful®">
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <a class="tool-name" href="https://buildiful.github.io/chord-builder/" aria-current="page">Chord Builder</a>
+      </div>
+    </header>
+    <main class="main">
+      <section id="setup" class="panel">
+        <h1>Build an accompaniment.</h1>
+        <div class="actions"><button id="open">Open melody or project</button><button id="manual" class="secondary">Enter melody</button><button id="demo" class="secondary">Try an example</button></div>
+        <p class="hint compact">Builditty · MIDI · MusicXML · Chord Builder</p>
+      </section>
+      <section id="entry" class="panel" hidden>
+        <h2>Enter melody</h2>
+        <div class="fields"><label>Title<input id="entryTitle" placeholder="Untitled melody" maxlength="100"></label><label>Time signature<select id="entryMeter"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option></select></label><label>Tempo (BPM)<input id="entryTempo" type="number" min="20" max="300" value="100"></label></div>
+        <label for="entryNotes">Notes</label><textarea id="entryNotes" rows="3" spellcheck="false" placeholder="C4 D4 E4 F4 G4:2 R:1"></textarea>
+        <p class="hint compact">Use C4, F#4, Bb4 or R (rest). Add :2 for two quarter-note beats, :0.5 for half a beat.</p>
+        <div class="actions"><button id="create">Create melody</button><button id="cancelEntry" class="secondary">Cancel</button></div>
+      </section>
+      <div id="workspace" hidden>
+        <div class="song-heading"><div><h1 id="songTitle"></h1><p id="songMeta" class="hint compact"></p></div><button id="replace" class="secondary">Open / new</button></div>
+        <section class="panel">
+          <div class="section-head"><h2>Melody &amp; chords</h2><div class="actions transport"><button id="play">▶ Play</button><button id="stop" class="secondary" disabled>■ Stop</button></div></div>
+          <div class="fields playback-settings"><label>Tempo (BPM)<input id="tempo" type="number" min="20" max="300"></label><label>Play<select id="mode"><option value="both">Melody + chords</option><option value="melody">Melody only</option><option value="chords">Chords only</option></select></label><label>Accompaniment<select id="style"><option value="block">Block chords</option><option value="broken">Broken chords</option></select></label><label>Key<select id="key"></select></label></div>
+          <div id="timeline" class="timeline-scroll" tabindex="0" aria-label="Melody and chord timeline"></div>
+          <div class="actions timeline-nav"><button id="prev" class="secondary">← Previous</button><span id="rangeSummary"></span><button id="next" class="secondary">Next →</button></div>
+        </section>
+        <section class="panel" id="choosePanel">
+          <div class="section-head"><h2>Choose a chord</h2><button id="auditionRange" class="secondary">▶ Play section</button></div>
+          <div class="fields"><label>Start<select id="start"></select></label><label>End<select id="end"></select></label><label>Step<select id="step"><option value="bar">1 bar</option><option value="beat">1 beat</option><option value="half">½ beat</option></select></label></div>
+          <div id="rangeNotes" class="range-notes"></div>
+          <div class="section-head"><h3>Suggested chords</h3><button id="allToggle" class="secondary" aria-expanded="false">All chords</button></div>
+          <div id="suggestions" class="chords"></div>
+          <div id="custom" class="fields" hidden><label>Root<select id="root"></select></label><label>Chord type<select id="quality"></select></label><button id="customPick" class="secondary">Select chord</button></div>
+          <div class="selection actions"><strong id="selected">Select a chord</strong><button id="preview" class="secondary" disabled>▶ Preview</button><button id="apply" disabled>Use chord &amp; next</button><button id="remove" class="secondary">Clear section</button></div>
+        </section>
+        <section class="panel"><h2>Save &amp; export</h2><div class="actions"><button id="save" class="secondary">Save project</button><button id="midi" class="secondary">Export MIDI</button><button id="undo" class="secondary" disabled>Undo</button></div></section>
+      </div>
+      <input id="file" type="file" accept=".builditty,.chordbuilder,.json,.mid,.midi,.xml,.musicxml" hidden>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Built by <a href="https://buildiful.com/">Buildiful®</a></span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://buildiful.github.io/">More Tools</a>
+          <a href="./privacy.html">Privacy</a>
+          <span>v1.0.0</span>
+        </nav>
+      </div>
+    </footer>
+  </div>
+  <div id="analyticsConsentRoot"></div>
+</body>
+</html>
